@@ -2,27 +2,138 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Last Voyage : mission décarbonation</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#06233d;color:#fff;font:16px/1.45 system-ui,sans-serif}
-header{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:space-between;padding:8px 12px;border-bottom:4px solid #d7263d}
-#game{max-width:960px;margin:auto}canvas{max-width:100%;height:auto}
-#ui{position:fixed;inset:0;display:grid;place-items:center;background:#06233dcc;padding:12px}
-#ui[hidden],#act[hidden]{display:none}
-.box{background:#fff;color:#06233d;border-radius:8px;padding:20px;max-width:560px;max-height:85vh;overflow:auto}
-button{display:block;width:100%;margin:8px 0;padding:11px;font:inherit;text-align:left;border:2px solid #0b4f8a;border-radius:6px;background:#fff;color:#06233d;cursor:pointer}
-button:hover,button:focus-visible{background:#d8ecfa}
-.ok{background:#bfe8c8}.ko{background:#f6c3c9}
-#act{display:block;width:auto;margin:10px auto}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;height:100dvh;overflow:hidden;background:linear-gradient(#04182e,#0a5378);color:#fff;font:16px/1.45 Barlow,system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 14px 8px}
+#goal{font:700 20px/1.2 "Barlow Condensed",sans-serif}
+#stats{font-size:13px;color:#a9d6ee}
+button{font:600 16px Barlow,sans-serif;cursor:pointer;border:0;border-radius:12px}
+#codex{background:#ffffff22;color:#fff;padding:9px 14px}
+svg{flex:1;min-height:0;width:100%;touch-action:manipulation}
+text{font:700 17px "Barlow Condensed",sans-serif;text-anchor:middle;fill:#fff}
+.spot{cursor:pointer;outline:none}.spot:focus-visible .pad{stroke:#fff;stroke-width:5}
+.ring{fill:none;stroke:#ffd166;stroke-width:4;opacity:0}
+.next .ring{opacity:1;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{stroke-width:11;opacity:.35}}
+.wave{animation:sea 5s linear infinite}@keyframes sea{to{transform:translateY(60px)}}
+#me{transition:transform .9s ease-in-out}
+#ui{position:fixed;inset:0;display:flex;align-items:flex-end;justify-content:center;background:#021226a8}
+#ui[hidden]{display:none}
+#box{width:100%;max-width:560px;max-height:88dvh;overflow:auto;background:#f4fafd;color:#082a47;border-radius:24px 24px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));border-top:6px solid #d7263d}
+h1,h2,h3{font-family:"Barlow Condensed",sans-serif;margin:0 0 8px;line-height:1.15}h1{font-size:40px}h2{font-size:28px}h3{font-size:22px}
+#box button{display:block;width:100%;margin-top:9px;padding:13px;text-align:left;background:#fff;color:#082a47;border:2px solid #b7d5e8}
+#box button.go{background:#0b4f8a;color:#fff;border-color:#0b4f8a;text-align:center}
+#box button.ok{background:#c9f0d3;border-color:#23874a}#box button.ko{background:#fbd3d8;border-color:#d7263d}
+#bar{height:8px;border-radius:4px;background:#0b4f8a;margin-bottom:12px;transform-origin:left}
+@media(min-width:700px){#ui{align-items:center}#box{border-radius:24px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header><span id="zone">Pont principal</span><span id="goal"></span><span id="stats"></span><a href="#" id="codex" style="color:#fff">Codex</a></header>
-<div id="game"></div>
-<button id="act" hidden></button>
-<div id="ui"><div class="box" id="box">Chargement…</div></div>
-<script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js"></script>
-<script src="game.js"></script>
+<header><div><div id="goal"></div><div id="stats"></div></div><button id="codex">Codex</button></header>
+<svg id="sea" viewBox="0 0 400 640" aria-label="Plan du porte-conteneurs">
+<defs><linearGradient id="hull" x1="0" x2="1"><stop stop-color="#0d2c4a"/><stop offset=".5" stop-color="#1d5a85"/><stop offset="1" stop-color="#0d2c4a"/></linearGradient></defs>
+<g class="wave" stroke="#8fd3f0" stroke-width="3" fill="none" opacity=".3" id="waves"></g>
+<path d="M200 8C285 65 320 130 320 220V590Q320 625 285 625H115Q80 625 80 590V220C80 130 115 65 200 8Z" fill="url(#hull)" stroke="#d7263d" stroke-width="7"/>
+<path d="M200 38C265 85 298 140 298 220V602H102V220C102 140 135 85 200 38Z" fill="#78909f"/>
+<g id="boxes"></g>
+<g id="spots"></g>
+<g id="me" style="transform:translate(200px,455px)"><ellipse cy="17" rx="15" ry="6" opacity=".3"/><path d="M-12 15Q-12-6 0-6T12 15Z" fill="#082a47" stroke="#fff" stroke-width="2"/><circle cy="-13" r="9" fill="#f1c7a5"/><path d="M-11-18Q0-31 11-18Z" fill="#fff"/><rect x="-11" y="-19" width="22" height="4" fill="#d7263d"/></g>
+</svg>
+<div id="ui"><div id="box">Chargement…</div></div>
+<script>
+const $ = id => document.getElementById(id);
+const KEY = 'lastVoyage';
+const fresh = () => ({xp:0,good:0,bad:0,time:0,started:false,done:[],seen:[],codex:[]});
+let S = fresh(), Q = [], busy = false;
+try { S = {...S, ...JSON.parse(localStorage.getItem(KEY))}; } catch(e) {}
+const SPOTS = [
+ {id:'radar',name:'Passerelle',icon:'📡',x:200,y:135,cat:'Émissions mondiales',who:'Officier de pont',say:'Commençons par mesurer le problème : que pèse le transport maritime dans les émissions ?'},
+ {id:'cargo',name:'Cargaison',icon:'📦',x:200,y:300,cat:'Décarbonation',who:'Responsable cargaison',say:'Chaque conteneur transporté compte. Voyons les objectifs fixés au secteur.'},
+ {id:'moteur',name:'Salle des machines',icon:'⚙️',x:200,y:540,cat:'Moteurs et énergie',who:'Chef mécanicien',say:'Ici, on brûle le carburant. La vitesse change tout, vous allez voir.'},
+ {id:'cdt',name:'Commandant',icon:'🧑‍✈️',x:200,y:420}
+];
+$('waves').innerHTML = Array.from({length:44},(_,i)=>`<path d="M${i%2?340:15} ${(i>>2)*60-60+(i%3)*12}q12-9 24 0t24 0"/>`).join('');
+$('boxes').innerHTML = [190,222,254,350,378,470].map((y,r)=>[0,1,2,3,4,5].map(c=>{
+  const x = 112+c*30, col = ['#d7263d','#1d7fd1','#f2a541','#e8eef2','#2a9d8f'][(r*2+c)%5];
+  return `<rect x="${x+3}" y="${y+4}" width="26" height="24" rx="2" opacity=".3"/><rect x="${x}" y="${y}" width="26" height="24" rx="2" fill="${col}"/><path d="M${x+7} ${y+3}v18M${x+13} ${y+3}v18M${x+19} ${y+3}v18" stroke="#0003" stroke-width="2"/>`;
+}).join('')).join('');
+$('spots').innerHTML = SPOTS.map(s=>`<g class="spot" id="${s.id}" tabindex="0" role="button" aria-label="${s.name}" transform="translate(${s.x} ${s.y})"><rect class="ring" x="-84" y="-31" width="168" height="62" rx="18"/><rect class="pad" x="-78" y="-26" width="156" height="52" rx="14" fill="#082a47" stroke="#8fd3f0" stroke-width="2"/><text y="-3">${s.icon}</text><text y="18">${s.name}</text></g>`).join('');
+const allDone = () => S.done.length >= 3;
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} hud(); };
+function hud(){
+  $('goal').textContent = !S.started ? 'Touchez le Commandant' : allDone() ? 'Chapitre 1 terminé' : `Touchez un lieu qui brille (${S.done.length}/3)`;
+  $('stats').textContent = `${S.xp >= 100 ? 'Marin expérimenté' : 'Marin débutant'} : ${S.xp} XP`;
+  SPOTS.forEach(s => {
+    const next = !S.started || allDone() ? s.id === 'cdt' : s.id !== 'cdt' && !S.done.includes(s.id);
+    $(s.id).classList.toggle('next', next);
+    $(s.id).querySelector('text').textContent = S.done.includes(s.id) ? '✅' : s.icon;
+  });
+}
+function show(html, buttons=[]){
+  $('box').innerHTML = html; $('ui').hidden = false; $('box').scrollTop = 0;
+  buttons.forEach(([label,fn,cls='go']) => { const b = document.createElement('button'); b.textContent = label; b.className = cls; b.onclick = fn; $('box').append(b); });
+}
+const close = () => $('ui').hidden = true;
+function go(s){
+  if (busy || !$('ui').hidden) return;
+  busy = true;
+  $('me').style.transform = `translate(${s.x-98}px,${s.y}px)`;
+  setTimeout(() => { busy = false; visit(s); }, 950);
+}
+function visit(s){
+  if (s.id === 'cdt') {
+    if (allDone()) return show(`<h2>Mission accomplie 🎉</h2><p>${S.good} bonnes réponses, ${S.bad} erreurs, ${(S.time/(S.good+S.bad||1)).toFixed(1)} s en moyenne.</p><p>Prochaine étape : la salle des machines et les hélices en Nitinol (chapitre 2, bientôt).</p>`, [['Revenir au navire', close]]);
+    return show('<h2>🧑‍✈️ Commandant</h2><p>« Bienvenue à bord. Avant de réduire nos émissions, il faut les comprendre. Visitez la passerelle, la cargaison et la salle des machines. »</p>', [['À vos ordres', () => { S.started = true; save(); close(); }]]);
+  }
+  if (!S.started) return show('<p>Présentez-vous d’abord au Commandant.</p>', [['Compris', close]]);
+  if (S.done.includes(s.id)) return show('<p>Ce lieu est déjà inspecté.</p>', [['Fermer', close]]);
+  const pool = Q.filter(q => q.categorie === s.cat).sort(() => Math.random()-.5).sort((a,b) => S.seen.includes(a.id) - S.seen.includes(b.id)).slice(0,3);
+  show(`<h2>${s.icon} ${s.who}</h2><p>« ${s.say} »</p>`, [[`Répondre aux ${pool.length} questions`, () => ask(pool,s,0)]]);
+}
+function ask(list, s, i){
+  if (i >= list.length) { S.done.push(s.id); save(); return show(`<h2>${s.name} : inspection réussie ✅</h2>`, [['Continuer', close]]); }
+  const q = list[i], max = {facile:30,intermediaire:25,expert:20}[q.difficulte], start = Date.now();
+  show(`<div id="bar"></div><p>Question ${i+1} sur ${list.length}, <b id="t">${max} s</b></p><h3>${q.question}</h3>`,
+    q.reponses.map((r,n) => [r, () => answer(n), '']));
+  const buttons = [...$('box').querySelectorAll('button')];
+  const timer = setInterval(() => {
+    const left = max - (Date.now()-start)/1000;
+    $('t').textContent = Math.max(0,Math.ceil(left)) + ' s';
+    $('bar').style.transform = `scaleX(${Math.max(0,left/max)})`;
+    if (left <= 0) answer(-1);
+  }, 100);
+  function answer(n){
+    clearInterval(timer);
+    const ok = n === q.bonne_reponse;
+    if (ok) { S.good++; S.xp += 20; } else { S.bad++; S.xp += 5; }
+    S.time += Math.min(max,(Date.now()-start)/1000);
+    S.seen.push(q.id); if (!S.codex.includes(q.id)) S.codex.push(q.id);
+    save();
+    buttons.forEach((b,k) => { b.disabled = true; if (k === q.bonne_reponse) b.className = 'ok'; else if (k === n) b.className = 'ko'; });
+    const fb = document.createElement('div');
+    fb.innerHTML = `<h3 style="margin-top:14px">${ok ? 'Bravo, +20 XP' : n < 0 ? 'Temps écoulé, +5 XP' : 'Pas tout à fait, +5 XP'}</h3><p>${q.explication}</p><small>Source : ${q.source}</small><button class="go">Continuer</button>`;
+    fb.querySelector('button').onclick = () => ask(list,s,i+1);
+    $('box').append(fb); fb.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+}
+SPOTS.forEach(s => { $(s.id).onclick = () => go(s); $(s.id).onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(s); } }; });
+$('codex').onclick = () => {
+  if (!$('ui').hidden) return;
+  show(`<h2>Codex</h2>${Q.filter(q => S.codex.includes(q.id)).map(q => `<p>${q.explication}<br><small>${q.source}</small></p>`).join('') || '<p>Répondez à des questions pour le remplir.</p>'}`, [['Fermer', close]]);
+};
+function menu(){
+  hud();
+  const board = () => S.started ? close() : show('<h2>Comment jouer</h2><p>1. Touchez un lieu qui brille : votre officier s’y rend.</p><p>2. Répondez aux questions avant la fin du temps.</p><p>3. Inspectez les trois lieux, puis revenez voir le Commandant.</p><p><small>Fiction pédagogique, non officielle.</small></p>', [['J’ai compris', close]]);
+  show('<h1>The Last Voyage</h1><p>Chapitre 1 : le départ</p>', [[S.started ? 'Continuer' : 'Embarquer', board], ...(S.xp || S.started ? [['Recommencer', () => { S = fresh(); save(); $('me').style.transform = 'translate(200px,455px)'; menu(); }, '']] : [])]);
+}
+fetch('questions.json').then(r => r.json()).then(d => { Q = d; menu(); })
+ .catch(() => show('<p>Le fichier questions.json est introuvable. Placez-le à côté de index.html.</p>'));
+</script>
 </body>
 </html>
