@@ -1,401 +1,410 @@
 [
- {
-  "id": 1,
-  "chapitre": 1,
-  "categorie": "Émissions mondiales",
-  "difficulte": "facile",
-  "question": "Combien de CO2 équivalent le transport maritime mondial a-t-il émis en 2023 (du réservoir au sillage) ?",
-  "reponses": [
-   "91 millions de t",
-   "300 millions de t",
-   "911 millions de t",
-   "2 500 millions de t"
-  ],
-  "bonne_reponse": 2,
-  "explication": "Environ 911 millions de tonnes de CO2e (PRG à 100 ans) en 2023.",
-  "source": "ICCT, émissions du transport maritime 2016-2023 (publié en 2025)"
- },
- {
-  "id": 2,
-  "chapitre": 1,
-  "categorie": "Émissions mondiales",
-  "difficulte": "facile",
-  "question": "Quelle part des émissions humaines de CO2 le transport maritime représentait-il de 2017 à 2023 ?",
-  "reponses": [
-   "0,2 %",
-   "2,3 %",
-   "12 %",
-   "25 %"
-  ],
-  "bonne_reponse": 1,
-  "explication": "Environ 2,3 % du CO2 d’origine humaine chaque année.",
-  "source": "ICCT, émissions du transport maritime 2016-2023 (publié en 2025)"
- },
- {
-  "id": 3,
-  "chapitre": 1,
-  "categorie": "Émissions mondiales",
-  "difficulte": "intermediaire",
-  "question": "De 2016 à 2023, les émissions de CO2e du maritime ont…",
-  "reponses": [
-   "baissé de 30 %",
-   "baissé de 5 %",
-   "augmenté d’environ 12 %",
-   "doublé"
-  ],
-  "bonne_reponse": 2,
-  "explication": "Elles ont augmenté de 12 %, soit environ 1,4 % par an.",
-  "source": "ICCT, émissions du transport maritime 2016-2023 (publié en 2025)"
- },
- {
-  "id": 4,
-  "chapitre": 1,
-  "categorie": "Moteurs et énergie",
-  "difficulte": "facile",
-  "question": "Quel moteur principal équipe généralement un grand porte-conteneurs ?",
-  "reponses": [
-   "Diesel lent à deux temps",
-   "Moteur à essence",
-   "Turbine à vapeur à charbon",
-   "Moteur électrique sur batteries"
-  ],
-  "bonne_reponse": 0,
-  "explication": "Le diesel lent à deux temps, à très haut rendement, entraîne directement l’hélice.",
-  "source": "Connaissance générale de propulsion navale"
- },
- {
-  "id": 5,
-  "chapitre": 1,
-  "categorie": "Moteurs et énergie",
-  "difficulte": "intermediaire",
-  "question": "Si la vitesse baisse de 10 %, la puissance propulsive baisse d’environ…",
-  "reponses": [
-   "5 %",
-   "10 %",
-   "27 %",
-   "60 %"
-  ],
-  "bonne_reponse": 2,
-  "explication": "La puissance varie à peu près comme le cube de la vitesse : 0,9³ ≈ 0,73.",
-  "source": "Principe d’architecture navale (approximation)"
- },
- {
-  "id": 6,
-  "chapitre": 1,
-  "categorie": "Moteurs et énergie",
-  "difficulte": "expert",
-  "question": "À distance égale, avec 10 % de vitesse en moins, la consommation de propulsion baisse d’environ…",
-  "reponses": [
-   "10 %",
-   "19 %",
-   "27 %",
-   "50 %"
-  ],
-  "bonne_reponse": 1,
-  "explication": "Le trajet dure plus longtemps : l’énergie par distance varie comme le carré de la vitesse, 0,9² = 0,81. Les auxiliaires ne sont pas comptés.",
-  "source": "Principe d’architecture navale (approximation)"
- },
- {
-  "id": 7,
-  "chapitre": 1,
-  "categorie": "Décarbonation",
-  "difficulte": "facile",
-  "question": "Quel horizon l’OMI vise-t-elle pour la neutralité des émissions du transport maritime international ?",
-  "reponses": [
-   "2030",
-   "Vers 2050",
-   "2075",
-   "2100"
-  ],
-  "bonne_reponse": 1,
-  "explication": "L’objectif est la neutralité nette d’ici 2050 ou aux alentours. C’est un objectif, pas un résultat.",
-  "source": "OMI, Stratégie GES 2023"
- },
- {
-  "id": 8,
-  "chapitre": 1,
-  "categorie": "Décarbonation",
-  "difficulte": "intermediaire",
-  "question": "Quel objectif de réduction de l’intensité carbone l’OMI fixe-t-elle pour 2030, par rapport à 2008 ?",
-  "reponses": [
-   "Au moins 10 %",
-   "Au moins 20 %",
-   "Au moins 40 %",
-   "100 %"
-  ],
-  "bonne_reponse": 2,
-  "explication": "Au moins 40 % de CO2 en moins par unité de transport, en moyenne.",
-  "source": "OMI, Stratégie GES 2023"
- },
- {
-  "id": 9,
-  "chapitre": 1,
-  "categorie": "Décarbonation",
-  "difficulte": "expert",
-  "question": "Une baisse de l’intensité carbone garantit-elle une baisse des émissions totales ?",
-  "reponses": [
-   "Oui, toujours",
-   "Non, si le trafic augmente plus vite",
-   "Oui, au port",
-   "Non, car elle ignore le carburant"
-  ],
-  "bonne_reponse": 1,
-  "explication": "Les émissions totales = intensité × transport. Une hausse du trafic peut annuler le gain d’efficacité.",
-  "source": "Raisonnement à partir de la définition de l’intensité carbone"
- },
- {
-  "id": 10,
-  "chapitre": 2,
-  "lieu": "radar",
-  "difficulte": "intermediaire",
-  "question": "Qu’est-ce que l’effet mémoire de forme du Nitinol ?",
-  "reponses": [
-   "Il retrouve une forme apprise quand on le chauffe",
-   "Il fond puis se moule",
-   "Il devient magnétique",
-   "Il ne se déforme jamais"
-  ],
-  "bonne_reponse": 0,
-  "explication": "Déformé à l’état martensitique, il retrouve sa forme en repassant à l’état austénitique par chauffage. La superélasticité, elle, est un retour sans chauffage, sous l’effet du déchargement.",
-  "source": "Science des matériaux, notion générale",
-  "categorie": "Chapitre 2"
- },
- {
-  "id": 11,
-  "chapitre": 2,
-  "lieu": "cargo",
-  "difficulte": "expert",
-  "question": "Dans une étude sur une hélice à fibres de Nitinol, quel gain de rendement maximal a été calculé hors des conditions de conception ?",
-  "reponses": [
-   "0,1 %",
-   "Jusqu’à 6,3 %",
-   "30 %",
-   "50 %"
-  ],
-  "bonne_reponse": 1,
-  "explication": "Jusqu’à 6,3 %, par simulation et dans ces conditions précises. Ce n’est pas un gain universel.",
-  "source": "Das et Kapuria, 2019 (étude numérique, hélice composite de 4,2 m)",
-  "categorie": "Chapitre 2"
- },
- {
-  "id": 12,
-  "chapitre": 2,
-  "lieu": "moteur",
-  "difficulte": "intermediaire",
-  "question": "Dans cette hélice, que provoque le chauffage des fibres de Nitinol ?",
-  "reponses": [
-   "Un changement de diamètre",
-   "Un vrillage de la pale",
-   "Une hausse du régime moteur",
-   "Un nettoyage de la pale"
-  ],
-  "bonne_reponse": 1,
-  "explication": "La contrainte de rappel vrille la pale et ajuste sa géométrie aux conditions de fonctionnement.",
-  "source": "Das et Kapuria, 2019 (étude numérique, hélice composite de 4,2 m)",
-  "categorie": "Chapitre 2"
- },
- {
-  "id": 13,
-  "chapitre": 3,
-  "lieu": "radar",
-  "difficulte": "facile",
-  "question": "Qu’est-ce que le biofouling ?",
-  "reponses": [
-   "Une corrosion électrique",
-   "L’accumulation d’organismes sur les surfaces immergées",
-   "Un carburant",
-   "Une peinture"
-  ],
-  "bonne_reponse": 1,
-  "explication": "Bactéries, algues et animaux se fixent sur la coque et augmentent sa rugosité.",
-  "source": "OMI, projet GloFouling, résultats préliminaires 2021",
-  "categorie": "Chapitre 3"
- },
- {
-  "id": 14,
-  "chapitre": 3,
-  "lieu": "cargo",
-  "difficulte": "intermediaire",
-  "question": "Quelle affirmation sur un antifouling biosourcé est juste ?",
-  "reponses": [
-   "Il est forcément sans impact",
-   "Il faut évaluer efficacité, durabilité et toxicité",
-   "Il dure toujours plus longtemps",
-   "Il supprime tout entretien"
-  ],
-  "bonne_reponse": 1,
-  "explication": "Une origine biologique ne garantit ni l’innocuité ni la durée. Il faut un bilan global.",
-  "source": "Raisonnement d’ingénierie, notion générale",
-  "categorie": "Chapitre 3"
- },
- {
-  "id": 15,
-  "chapitre": 3,
-  "lieu": "moteur",
-  "difficulte": "expert",
-  "question": "Un film de 0,5 mm couvrant jusqu’à la moitié de la coque peut augmenter les émissions de…",
-  "reponses": [
-   "0,5 %",
-   "2 %",
-   "20 à 25 %",
-   "90 %"
-  ],
-  "bonne_reponse": 2,
-  "explication": "20 à 25 %, selon le navire, la vitesse et les conditions.",
-  "source": "OMI, projet GloFouling, résultats préliminaires 2021",
-  "categorie": "Chapitre 3"
- },
- {
-  "id": 16,
-  "chapitre": 4,
-  "lieu": "radar",
-  "difficulte": "expert",
-  "question": "Qu’a déclaré le PDG de CMA CGM en novembre 2026 sur la neutralité carbone 2050 ?",
-  "reponses": [
-   "Elle est atteinte",
-   "Elle est hors d’atteinte dans les conditions actuelles",
-   "Elle est avancée à 2035",
-   "Elle ne concerne que les camions"
-  ],
-  "bonne_reponse": 1,
-  "explication": "Il l’a jugée inatteignable dans les conditions actuelles ; l’objectif n’avait pas été formellement retiré.",
-  "source": "AFP, reprise par PortNews, novembre 2026",
-  "categorie": "Chapitre 4"
- },
- {
-  "id": 17,
-  "chapitre": 4,
-  "lieu": "cargo",
-  "difficulte": "intermediaire",
-  "question": "Sur son cycle de vie, de combien le biométhane peut-il réduire les gaz à effet de serre face aux carburants marins classiques ?",
-  "reponses": [
-   "Au moins 5 %",
-   "Au moins 67 %",
-   "100 % toujours",
-   "Aucune réduction"
-  ],
-  "bonne_reponse": 1,
-  "explication": "Au moins 67 % selon CMA CGM. Il peut alimenter les navires au GNL.",
-  "source": "Groupe CMA CGM, communiqué biométhane, 2026",
-  "categorie": "Chapitre 4"
- },
- {
-  "id": 18,
-  "chapitre": 4,
-  "lieu": "moteur",
-  "difficulte": "facile",
-  "question": "Qu’est-ce qu’un navire dual-fuel ?",
-  "reponses": [
-   "Un navire à deux hélices",
-   "Un moteur pouvant utiliser deux types de carburant",
-   "Un navire à deux équipages",
-   "Un navire sans moteur"
-  ],
-  "bonne_reponse": 1,
-  "explication": "La réduction réelle des émissions dépend du carburant effectivement utilisé.",
-  "source": "Groupe CMA CGM, communiqué biométhane, 2026",
-  "categorie": "Chapitre 4"
- },
- {
-  "id": 19,
-  "chapitre": 5,
-  "lieu": "radar",
-  "difficulte": "facile",
-  "question": "Quels quais de Toulon le projet d’électrification concerne-t-il ?",
-  "reponses": [
-   "Fournel, Minerve et Corse",
-   "Nord, Sud et Est",
-   "Joliette et Arenc",
-   "Un seul quai militaire"
-  ],
-  "bonne_reponse": 0,
-  "explication": "Les quais Fournel, Minerve et de la Corse.",
-  "source": "PortSEurope, 2022 (projet annoncé)",
-  "categorie": "Chapitre 5"
- },
- {
-  "id": 20,
-  "chapitre": 5,
-  "lieu": "cargo",
-  "difficulte": "intermediaire",
-  "question": "Une fois le navire raccordé au réseau, que deviennent les groupes électrogènes concernés ?",
-  "reponses": [
-   "Ils tournent plus vite",
-   "Ils sont arrêtés",
-   "Ils propulsent le navire",
-   "Ils restent à pleine charge"
-  ],
-  "bonne_reponse": 1,
-  "explication": "Leur arrêt réduit à quai les fumées, le bruit et les vibrations.",
-  "source": "Raisonnement d’ingénierie, notion générale",
-  "categorie": "Chapitre 5"
- },
- {
-  "id": 21,
-  "chapitre": 5,
-  "lieu": "moteur",
-  "difficulte": "expert",
-  "question": "De quoi dépend surtout le bilan carbone de l’alimentation à quai ?",
-  "reponses": [
-   "De la couleur du navire",
-   "De l’origine de l’électricité",
-   "De la longueur du câble",
-   "De l’heure du repas"
-  ],
-  "bonne_reponse": 1,
-  "explication": "Une électricité très carbonée déplace les émissions au lieu de les supprimer.",
-  "source": "Raisonnement d’ingénierie, notion générale",
-  "categorie": "Chapitre 5"
- },
- {
-  "id": 22,
-  "chapitre": 6,
-  "lieu": "radar",
-  "difficulte": "expert",
-  "question": "Coque encrassée et navire en avance sur son horaire : quelle action combinée est la plus pertinente ?",
-  "reponses": [
-   "Accélérer",
-   "Nettoyer la coque et réduire la vitesse",
-   "Ajouter du lest",
-   "Attendre"
-  ],
-  "bonne_reponse": 1,
-  "explication": "Moins de résistance et moins de vitesse : les deux baissent la puissance demandée.",
-  "source": "Raisonnement d’ingénierie, notion générale",
-  "categorie": "Chapitre 6"
- },
- {
-  "id": 23,
-  "chapitre": 6,
-  "lieu": "cargo",
-  "difficulte": "expert",
-  "question": "Comment juger un nouveau carburant ?",
-  "reponses": [
-   "Par sa couleur",
-   "Sur tout son cycle de vie et sa disponibilité",
-   "Par les seules fumées",
-   "Par son seul prix"
-  ],
-  "bonne_reponse": 1,
-  "explication": "Il faut compter la production, les fuites, la combustion et les volumes disponibles.",
-  "source": "Raisonnement d’ingénierie, notion générale",
-  "categorie": "Chapitre 6"
- },
- {
-  "id": 24,
-  "chapitre": 6,
-  "lieu": "moteur",
-  "difficulte": "expert",
-  "question": "Une hélice adaptative est annoncée avec un gain en simulation. Que faire avant de généraliser ?",
-  "reponses": [
-   "L’installer sur toute la flotte",
-   "Valider par des essais en conditions réelles",
-   "Ignorer l’étude",
-   "Doubler le gain annoncé"
-  ],
-  "bonne_reponse": 1,
-  "explication": "Il faut vérifier rendement, tenue mécanique, énergie d’activation et durabilité.",
-  "source": "Raisonnement d’ingénierie, notion générale",
-  "categorie": "Chapitre 6"
- }
+  {
+    "id": "q01",
+    "chapter": 1,
+    "difficulty": "facile",
+    "topic": "Émissions mondiales",
+    "question": "Selon l’ICCT, quel volume d’émissions de gaz à effet de serre (CO₂e sur 100 ans) le transport maritime mondial a-t-il produit en 2023 ?",
+    "answers": [
+      "91 millions de tonnes",
+      "300 millions de tonnes",
+      "911 millions de tonnes",
+      "2,5 milliards de tonnes"
+    ],
+    "correct": 2,
+    "explanation": "L’ICCT estime les émissions « tank-to-wake » du transport maritime mondial à 911 Mt CO₂e100 en 2023. Cette valeur agrège le transport international, domestique et la pêche. Il s’agit d’une estimation avec un périmètre défini, pas d’une valeur universelle indépendante de la méthode de calcul.",
+    "source": "ICCT, Greenhouse gas emissions and air pollution from global shipping, 2016–2023 (2025)",
+    "url": "https://theicct.org/publication/greenhouse-gas-emissions-and-air-pollution-from-global-shipping-2016-2023-apr25/"
+  },
+  {
+    "id": "q02",
+    "chapter": 1,
+    "difficulty": "intermediaire",
+    "topic": "Émissions mondiales",
+    "question": "Dans le rapport ICCT 2016–2023, quelle part des émissions anthropiques mondiales de CO₂e100 est attribuée au transport maritime ?",
+    "answers": [
+      "Environ 0,2 %",
+      "Environ 1,7 %",
+      "Environ 5,5 %",
+      "Environ 12 %"
+    ],
+    "correct": 1,
+    "explanation": "L’ICCT estime cette part à environ 1,7 % pour les émissions exprimées en CO₂e100. Attention : le rapport donne environ 2,3 % lorsqu’on considère le CO₂ seul. Il ne faut donc pas mélanger CO₂ et CO₂e.",
+    "source": "ICCT, rapport 2016–2023 (2025)",
+    "url": "https://theicct.org/publication/greenhouse-gas-emissions-and-air-pollution-from-global-shipping-2016-2023-apr25/"
+  },
+  {
+    "id": "q03",
+    "chapter": 1,
+    "difficulty": "facile",
+    "topic": "Émissions mondiales",
+    "question": "Entre 2016 et 2023, comment ont évolué les émissions de GES du transport maritime mondial selon l’ICCT ?",
+    "answers": [
+      "Elles ont diminué de 12 %",
+      "Elles sont restées parfaitement stables",
+      "Elles ont augmenté d’environ 12 %",
+      "Elles ont doublé"
+    ],
+    "correct": 2,
+    "explanation": "Le rapport estime une hausse de 12 % des émissions totales « tank-to-wake » sur la période, soit une croissance annuelle composée d’environ 1,4 %.",
+    "source": "ICCT, rapport 2016–2023 (2025)",
+    "url": "https://theicct.org/publication/greenhouse-gas-emissions-and-air-pollution-from-global-shipping-2016-2023-apr25/"
+  },
+  {
+    "id": "q04",
+    "chapter": 1,
+    "difficulty": "expert",
+    "topic": "Efficacité énergétique",
+    "question": "Le rapport ICCT constate une amélioration de l’intensité carbone de la flotte entre 2016 et 2023. Cela signifie-t-il nécessairement que les émissions totales ont baissé ?",
+    "answers": [
+      "Oui, une intensité plus faible fait toujours baisser le total",
+      "Non : l’activité de transport peut augmenter plus vite que l’intensité ne diminue",
+      "Oui, si le nombre de navires reste constant",
+      "Non : l’intensité carbone ne dépend que du carburant"
+    ],
+    "correct": 1,
+    "explanation": "L’intensité carbone rapporte les émissions à une unité de transport. Les émissions absolues dépendent aussi du volume total de transport. Dans le rapport ICCT, l’intensité de la flotte s’améliore tandis que les émissions totales augmentent : les deux indicateurs ne sont pas interchangeables.",
+    "source": "ICCT, rapport 2016–2023 (2025)",
+    "url": "https://theicct.org/publication/greenhouse-gas-emissions-and-air-pollution-from-global-shipping-2016-2023-apr25/"
+  },
+  {
+    "id": "q05",
+    "chapter": 2,
+    "difficulty": "facile",
+    "topic": "Alliages à mémoire de forme",
+    "question": "De quels éléments chimiques est principalement constitué le Nitinol ?",
+    "answers": [
+      "Nickel et titane",
+      "Nickel et aluminium",
+      "Titane et cuivre",
+      "Fer et chrome"
+    ],
+    "correct": 0,
+    "explanation": "Le Nitinol est un alliage à mémoire de forme à base de nickel et de titane. Ses propriétés dépendent notamment de sa composition, de son traitement thermomécanique et de ses températures de transformation.",
+    "source": "Das & Kapuria (2019), Adaptive pitch control of full-scale ship composite propeller using shape memory alloy",
+    "url": "https://journals.sagepub.com/doi/10.1177/1045389X19835957"
+  },
+  {
+    "id": "q06",
+    "chapter": 2,
+    "difficulty": "intermediaire",
+    "topic": "Alliages à mémoire de forme",
+    "question": "Quel phénomène permet à un alliage à mémoire de forme déformé à l’état martensitique de retrouver sa forme mémorisée lorsqu’il est chauffé ?",
+    "answers": [
+      "La fusion puis la solidification",
+      "La transformation martensite → austénite",
+      "Une réaction de corrosion",
+      "Une aimantation permanente"
+    ],
+    "correct": 1,
+    "explanation": "Lors du chauffage au-delà de la plage de transformation, la martensite se transforme en austénite. La transformation rétablit la forme mémorisée lors de la programmation du matériau. Les températures exactes dépendent de la composition et du traitement.",
+    "source": "Das & Kapuria (2019), étude sur hélice composite à fibres de Nitinol",
+    "url": "https://journals.sagepub.com/doi/10.1177/1045389X19835957"
+  },
+  {
+    "id": "q07",
+    "chapter": 2,
+    "difficulty": "expert",
+    "topic": "Alliages à mémoire de forme",
+    "question": "Quelle différence décrit le mieux la superélasticité par rapport à l’effet mémoire de forme classique ?",
+    "answers": [
+      "La superélasticité exige toujours un chauffage externe",
+      "La superélasticité permet une grande déformation réversible au déchargement, sans cycle de chauffage externe",
+      "La superélasticité signifie que le matériau ne se déforme jamais",
+      "Les deux phénomènes sont uniquement dus à la fusion du métal"
+    ],
+    "correct": 1,
+    "explanation": "Au-dessus d’une température caractéristique, une contrainte peut induire une transformation austénite–martensite. Lorsque la contrainte est retirée, la transformation inverse permet au matériau de récupérer sa forme sans chauffage externe. Les deux effets reposent sur des transformations de phase, mais leurs conditions d’utilisation diffèrent.",
+    "source": "Das & Kapuria (2019), étude sur hélice composite à fibres de Nitinol",
+    "url": "https://journals.sagepub.com/doi/10.1177/1045389X19835957"
+  },
+  {
+    "id": "q08",
+    "chapter": 2,
+    "difficulty": "expert",
+    "topic": "Hélice adaptative",
+    "question": "Dans l’étude numérique de Das et Kapuria (2019), quel gain maximal de rendement hydrodynamique est rapporté pour l’hélice étudiée en conditions hors-profil ?",
+    "answers": [
+      "0,3 %",
+      "Jusqu’à 6,3 %",
+      "25 %",
+      "50 %"
+    ],
+    "correct": 1,
+    "explanation": "Les auteurs rapportent une amélioration pouvant atteindre 6,3 % dans certaines conditions hors-profil, à faible rapport d’avance. C’est un résultat de simulation pour une hélice composite de 4,2 m intégrant des renforts à fibres de Nitinol ; ce n’est ni une garantie en exploitation ni un gain applicable à toutes les hélices.",
+    "source": "Das & Kapuria (2019), article scientifique, DOI 10.1177/1045389X19835957",
+    "url": "https://journals.sagepub.com/doi/10.1177/1045389X19835957"
+  },
+  {
+    "id": "q09",
+    "chapter": 3,
+    "difficulty": "facile",
+    "topic": "Biofouling",
+    "question": "Que désigne le terme « biofouling » sur une coque de navire ?",
+    "answers": [
+      "La corrosion galvanique entre deux métaux",
+      "L’accumulation d’organismes vivants sur une surface immergée",
+      "La formation de glace sur la ligne de flottaison",
+      "Le dépôt de carburant dans les réservoirs"
+    ],
+    "correct": 1,
+    "explanation": "Le biofouling correspond à la colonisation d’une surface immergée par des micro-organismes, algues et organismes plus grands. Il peut augmenter la rugosité de la coque et perturber son comportement hydrodynamique.",
+    "source": "Weber & Esmaeili (2023), Marine biofouling and the role of biocidal coatings",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37587856/"
+  },
+  {
+    "id": "q10",
+    "chapter": 3,
+    "difficulty": "intermediaire",
+    "topic": "Hydrodynamique",
+    "question": "Pourquoi un encrassement biologique important de la coque peut-il augmenter la consommation de carburant ?",
+    "answers": [
+      "Il augmente généralement la résistance à l’avancement",
+      "Il diminue la masse du navire",
+      "Il augmente automatiquement le rendement du moteur",
+      "Il supprime la couche limite"
+    ],
+    "correct": 0,
+    "explanation": "Les organismes fixés modifient l’état de surface et peuvent augmenter la traînée hydrodynamique. À vitesse et conditions comparables, le navire demande alors davantage de puissance propulsive. L’ampleur dépend du type et de l’étendue de l’encrassement, de la coque et des conditions d’exploitation.",
+    "source": "Weber & Esmaeili (2023), revue sur biofouling et revêtements",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37587856/"
+  },
+  {
+    "id": "q11",
+    "chapter": 3,
+    "difficulty": "expert",
+    "topic": "Peintures biosourcées",
+    "question": "Une peinture antifouling contenant des ingrédients d’origine biologique est-elle nécessairement sans danger pour le milieu marin ?",
+    "answers": [
+      "Oui, l’origine naturelle garantit l’innocuité",
+      "Non : il faut tester sa toxicité, son efficacité et sa durabilité",
+      "Oui, si elle est de couleur verte",
+      "Non : tous les revêtements biosourcés sont interdits"
+    ],
+    "correct": 1,
+    "explanation": "« Biosourcé » décrit l’origine d’une partie des matières premières, pas une garantie d’innocuité. Les substances actives, les produits de dégradation, le relargage, la durée de vie et l’efficacité doivent être évalués. Une analyse du cycle de vie et des essais écotoxicologiques sont utiles.",
+    "source": "Kontus & Kotta (2025), Sustainable Marine Coatings: Comparing the Costs, Benefits, and Impacts",
+    "url": "https://www.mdpi.com/2079-6412/15/8/931"
+  },
+  {
+    "id": "q12",
+    "chapter": 3,
+    "difficulty": "intermediaire",
+    "topic": "Revêtements foul-release",
+    "question": "Quel est le principe général d’un revêtement silicone « foul-release » sans biocide ?",
+    "answers": [
+      "Libérer progressivement un poison dans l’eau",
+      "Rendre l’adhésion des organismes plus difficile et faciliter leur détachement",
+      "Créer une surface volontairement rugueuse",
+      "Dissoudre la coque en acier"
+    ],
+    "correct": 1,
+    "explanation": "Les revêtements foul-release cherchent à limiter l’adhésion des organismes grâce aux propriétés de surface, souvent avec des silicones souples et à faible énergie de surface. Ils ne fonctionnent pas comme une peinture biocide classique et leur performance dépend notamment de la vitesse, de l’usage et des conditions de nettoyage.",
+    "source": "Kontus & Kotta (2025), revue sur les revêtements marins",
+    "url": "https://www.mdpi.com/2079-6412/15/8/931"
+  },
+  {
+    "id": "q13",
+    "chapter": 4,
+    "difficulty": "facile",
+    "topic": "Réglementation internationale",
+    "question": "Quel horizon la stratégie GES 2023 de l’Organisation maritime internationale (OMI) vise-t-elle pour atteindre le zéro net de GES du transport maritime international ?",
+    "answers": [
+      "2030",
+      "D’ici ou autour de 2050",
+      "2075",
+      "2100"
+    ],
+    "correct": 1,
+    "explanation": "La stratégie 2023 de l’OMI vise à atteindre le zéro net des émissions de GES du transport maritime international d’ici ou autour de 2050. Il s’agit d’un objectif collectif du secteur, pas d’une prédiction ni d’un résultat déjà atteint.",
+    "source": "OMI, 2023 IMO Strategy on Reduction of GHG Emissions from Ships",
+    "url": "https://www.imo.org/en/ourwork/environment/pages/2023-imo-strategy-on-reduction-of-ghg-emissions-from-ships.aspx"
+  },
+  {
+    "id": "q14",
+    "chapter": 4,
+    "difficulty": "intermediaire",
+    "topic": "Réglementation internationale",
+    "question": "Quel objectif de l’OMI concerne l’intensité carbone moyenne du transport maritime international en 2030, par rapport à 2008 ?",
+    "answers": [
+      "Une réduction d’au moins 10 %",
+      "Une réduction d’au moins 20 %",
+      "Une réduction d’au moins 40 % des émissions de CO₂ par travail de transport",
+      "Une réduction de 100 %"
+    ],
+    "correct": 2,
+    "explanation": "La stratégie GES 2023 de l’OMI fixe une ambition de réduction d’au moins 40 % de l’intensité carbone moyenne (CO₂ par travail de transport) en 2030 par rapport à 2008. Ce chiffre porte sur l’intensité, pas directement sur les émissions absolues totales.",
+    "source": "OMI, 2023 IMO GHG Strategy",
+    "url": "https://www.imo.org/en/ourwork/environment/pages/2023-imo-strategy-on-reduction-of-ghg-emissions-from-ships.aspx"
+  },
+  {
+    "id": "q15",
+    "chapter": 4,
+    "difficulty": "expert",
+    "topic": "Réglementation internationale",
+    "question": "Pour les émissions annuelles totales de GES du transport maritime international, quel point de contrôle indicatif l’OMI fixe-t-elle pour 2030 par rapport à 2008 ?",
+    "answers": [
+      "Au moins −20 %, en visant −30 %",
+      "Au moins −40 %, en visant −50 %",
+      "Au moins −70 %",
+      "Zéro émission dès 2030"
+    ],
+    "correct": 0,
+    "explanation": "Le point de contrôle indicatif de l’OMI est une réduction d’au moins 20 % en 2030, en visant 30 %, par rapport à 2008. À ne pas confondre avec l’objectif d’au moins 40 % portant sur l’intensité carbone.",
+    "source": "OMI, 2023 IMO GHG Strategy",
+    "url": "https://www.imo.org/en/ourwork/environment/pages/2023-imo-strategy-on-reduction-of-ghg-emissions-from-ships.aspx"
+  },
+  {
+    "id": "q16",
+    "chapter": 4,
+    "difficulty": "expert",
+    "topic": "Stratégie CMA CGM",
+    "question": "Quelle réduction des émissions de CO₂ par conteneur transporté CMA CGM indique-t-il avoir enregistrée entre 2008 et 2025 ?",
+    "answers": [
+      "10 %",
+      "30 %",
+      "58 %",
+      "100 %"
+    ],
+    "correct": 2,
+    "explanation": "La page officielle de CMA CGM indique une baisse de 58 % des émissions de CO₂ par conteneur transporté entre 2008 et 2025. C’est un indicateur d’intensité rapporté par l’entreprise : il ne signifie pas automatiquement que les émissions absolues du groupe ont baissé de 58 %.",
+    "source": "CMA CGM, page officielle Décarbonation (consultée le 16 décembre 2026)",
+    "url": "https://www.cmacgm-group.com/fr/net-zero-carbone-2050"
+  },
+  {
+    "id": "q17",
+    "chapter": 5,
+    "difficulty": "facile",
+    "topic": "Carburants alternatifs",
+    "question": "Que signifie l’expression « moteur dual-fuel » dans le contexte maritime ?",
+    "answers": [
+      "Un moteur qui entraîne deux hélices",
+      "Un moteur conçu pour fonctionner avec deux types de carburant selon sa configuration",
+      "Un navire avec deux salles des machines",
+      "Un moteur qui fonctionne sans combustible"
+    ],
+    "correct": 1,
+    "explanation": "Un moteur dual-fuel est conçu pour utiliser deux combustibles, selon son architecture et ses réglages. La possibilité technique d’utiliser un carburant ne suffit pas à démontrer un bénéfice climatique : il faut considérer le combustible réellement consommé et son cycle de vie.",
+    "source": "CMA CGM, stratégie de décarbonation et énergies bas carbone",
+    "url": "https://www.cmacgm-group.com/fr/developpement-durable-et-innovation"
+  },
+  {
+    "id": "q18",
+    "chapter": 5,
+    "difficulty": "intermediaire",
+    "topic": "Électricité à quai",
+    "question": "Quel est le principe de l’alimentation électrique à quai (shore power) ?",
+    "answers": [
+      "Alimenter le navire depuis le réseau terrestre pendant l’escale",
+      "Recharger les conteneurs en électricité",
+      "Remplacer l’hélice par un moteur électrique à quai",
+      "Alimenter uniquement les grues portuaires"
+    ],
+    "correct": 0,
+    "explanation": "Le navire se raccorde à une installation électrique terrestre pour alimenter ses besoins à quai. Lorsque l’installation du navire et les conditions d’exploitation le permettent, certains groupes électrogènes auxiliaires peuvent être arrêtés, réduisant les émissions locales, le bruit et les vibrations.",
+    "source": "Métropole Toulon Provence Méditerranée, projet CENAQ",
+    "url": "https://metropoletpm.fr/grands-projets/connexion-electrique-des-navires-quai-cenaq"
+  },
+  {
+    "id": "q19",
+    "chapter": 5,
+    "difficulty": "facile",
+    "topic": "Port de Toulon",
+    "question": "Quels quais du terminal Toulon Côte d’Azur sont équipés par le projet CENAQ ?",
+    "answers": [
+      "Fournel, Minerve et de la Corse",
+      "Fos, Joliette et Arenc",
+      "Un seul quai militaire",
+      "Les quais de La Seyne uniquement"
+    ],
+    "correct": 0,
+    "explanation": "La Métropole Toulon Provence Méditerranée indique que le dispositif équipe les trois quais Fournel, Minerve et de la Corse. La connexion opérationnelle annoncée depuis l’automne 2024 concerne les navires de type ferry du terminal.",
+    "source": "Métropole Toulon Provence Méditerranée, CENAQ",
+    "url": "https://metropoletpm.fr/grands-projets/connexion-electrique-des-navires-quai-cenaq"
+  },
+  {
+    "id": "q20",
+    "chapter": 5,
+    "difficulty": "expert",
+    "topic": "Bilan carbone de l’électricité",
+    "question": "L’alimentation électrique à quai supprime-t-elle systématiquement toutes les émissions de GES associées à l’énergie consommée ?",
+    "answers": [
+      "Oui, quelle que soit l’origine de l’électricité",
+      "Non : le bilan dépend notamment du mix électrique et du périmètre de calcul",
+      "Oui, si le câble est suffisamment long",
+      "Non : l’électricité ne peut jamais alimenter un navire"
+    ],
+    "correct": 1,
+    "explanation": "Le raccordement peut supprimer les émissions de combustion des groupes auxiliaires à quai, mais la production de l’électricité peut elle-même émettre des GES. Le bilan global dépend donc du mix électrique, des pertes, de l’efficacité des équipements et du périmètre retenu. Les bénéfices sur la qualité de l’air locale restent importants.",
+    "source": "Métropole TPM, CENAQ ; approche d’analyse du cycle de vie",
+    "url": "https://metropoletpm.fr/grands-projets/connexion-electrique-des-navires-quai-cenaq"
+  },
+  {
+    "id": "q21",
+    "chapter": 6,
+    "difficulty": "intermediaire",
+    "topic": "Stratégie intégrée",
+    "question": "Pourquoi la décarbonation du transport maritime ne peut-elle pas reposer sur une seule technologie ?",
+    "answers": [
+      "Parce que les navires n’utilisent jamais d’énergie",
+      "Parce que les émissions dépendent de plusieurs leviers : navire, exploitation, carburants et infrastructures",
+      "Parce que les ports n’ont aucun rôle",
+      "Parce que seule la vitesse compte"
+    ],
+    "correct": 1,
+    "explanation": "La réduction des émissions demande une combinaison de leviers : efficacité énergétique, conception des navires, optimisation des opérations, carburants bas-carbone, électrification à quai et infrastructures adaptées. Aucun levier isolé ne répond à tous les usages et contraintes.",
+    "source": "OMI, stratégie GES 2023 ; CMA CGM, stratégie de décarbonation",
+    "url": "https://www.imo.org/en/ourwork/environment/pages/2023-imo-strategy-on-reduction-of-ghg-emissions-from-ships.aspx"
+  },
+  {
+    "id": "q22",
+    "chapter": 6,
+    "difficulty": "expert",
+    "topic": "Validation technologique",
+    "question": "Une étude numérique annonce un gain de rendement pour une hélice adaptative à Nitinol. Quelle est la meilleure étape avant un déploiement industriel ?",
+    "answers": [
+      "Appliquer immédiatement le gain à toute la flotte",
+      "Valider par des essais expérimentaux et en conditions représentatives, puis évaluer la durabilité et le bilan énergétique",
+      "Ignorer les résultats de simulation",
+      "Supposer que le gain est identique à toutes les vitesses"
+    ],
+    "correct": 1,
+    "explanation": "Une simulation permet d’explorer un concept, mais elle ne remplace pas la validation. Il faut vérifier le rendement hydrodynamique, les charges, la fatigue, la corrosion, la tenue des interfaces, l’énergie nécessaire à l’activation et le comportement à long terme.",
+    "source": "Das & Kapuria (2019), étude numérique sur hélice composite à Nitinol",
+    "url": "https://journals.sagepub.com/doi/10.1177/1045389X19835957"
+  },
+  {
+    "id": "q23",
+    "chapter": 6,
+    "difficulty": "expert",
+    "topic": "Analyse environnementale",
+    "question": "Pour comparer deux peintures antifouling, quel raisonnement est le plus rigoureux ?",
+    "answers": [
+      "Choisir uniquement celle dont la matière première est naturelle",
+      "Comparer uniquement le prix au litre",
+      "Évaluer efficacité, durée de service, relargage, écotoxicité, entretien et impacts sur le cycle de vie",
+      "Considérer qu’une peinture sans biocide ne nécessite aucun essai"
+    ],
+    "correct": 2,
+    "explanation": "Une comparaison robuste doit intégrer les performances en service et les impacts environnementaux. Une formulation biosourcée ou sans biocide n’est pas automatiquement la meilleure dans toutes les conditions : efficacité, durée de vie, entretien et effets écologiques doivent être mesurés.",
+    "source": "Kontus & Kotta (2025), Sustainable Marine Coatings",
+    "url": "https://www.mdpi.com/2079-6412/15/8/931"
+  },
+  {
+    "id": "q24",
+    "chapter": 6,
+    "difficulty": "intermediaire",
+    "topic": "Optimisation énergétique",
+    "question": "Le navire est en avance sur son horaire et sa coque est encrassée. Quelle stratégie est la plus cohérente pour réduire la puissance propulsive demandée ?",
+    "answers": [
+      "Accélérer pour arriver encore plus tôt",
+      "Maintenir la vitesse et ignorer la coque",
+      "Étudier une réduction de vitesse et programmer une gestion adaptée du biofouling",
+      "Augmenter le régime moteur sans diagnostic"
+    ],
+    "correct": 2,
+    "explanation": "La réduction de vitesse peut diminuer fortement la puissance requise, tandis que la gestion du biofouling limite la résistance supplémentaire. La décision doit toutefois respecter les contraintes de sécurité, de météo, de planning, de stabilité et les exigences d’exploitation.",
+    "source": "ICCT (2025), rapport émissions du transport maritime ; Weber & Esmaeili (2023), biofouling",
+    "url": "https://theicct.org/publication/greenhouse-gas-emissions-and-air-pollution-from-global-shipping-2016-2023-apr25/"
+  }
 ]

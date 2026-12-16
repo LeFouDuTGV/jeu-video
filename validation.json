@@ -1,0 +1,14 @@
+{
+  "question_count": 24,
+  "chapter_distribution": {
+    "1": 4,
+    "2": 4,
+    "3": 4,
+    "4": 4,
+    "5": 4,
+    "6": 4
+  },
+  "unique_ids": true,
+  "all_four_answers": true,
+  "all_sources_linked": true
+}
