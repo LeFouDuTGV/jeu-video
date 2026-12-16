@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Last Voyage : mission décarbonation</title>
+<style>
+body{margin:0;background:#06233d;color:#fff;font:16px/1.45 system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:space-between;padding:8px 12px;border-bottom:4px solid #d7263d}
+#game{max-width:960px;margin:auto}canvas{max-width:100%;height:auto}
+#ui{position:fixed;inset:0;display:grid;place-items:center;background:#06233dcc;padding:12px}
+#ui[hidden],#act[hidden]{display:none}
+.box{background:#fff;color:#06233d;border-radius:8px;padding:20px;max-width:560px;max-height:85vh;overflow:auto}
+button{display:block;width:100%;margin:8px 0;padding:11px;font:inherit;text-align:left;border:2px solid #0b4f8a;border-radius:6px;background:#fff;color:#06233d;cursor:pointer}
+button:hover,button:focus-visible{background:#d8ecfa}
+.ok{background:#bfe8c8}.ko{background:#f6c3c9}
+#act{display:block;width:auto;margin:10px auto}
+</style>
+</head>
+<body>
+<header><span id="zone">Pont principal</span><span id="goal"></span><span id="stats"></span><a href="#" id="codex" style="color:#fff">Codex</a></header>
+<div id="game"></div>
+<button id="act" hidden></button>
+<div id="ui"><div class="box" id="box">Chargement…</div></div>
+<script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+[
+ {
+  "id": 1,
+  "chapitre": 1,
+  "categorie": "Émissions mondiales",
+  "difficulte": "facile",
+  "question": "Combien de CO2 équivalent le transport maritime mondial a-t-il émis en 2023 (du réservoir au sillage) ?",
+  "reponses": [
+   "91 millions de t",
+   "300 millions de t",
+   "911 millions de t",
+   "2 500 millions de t"
+  ],
+  "bonne_reponse": 2,
+  "explication": "Environ 911 millions de tonnes de CO2e (PRG à 100 ans) en 2023.",
+  "source": "ICCT, émissions du transport maritime 2016-2023 (publié en 2025)"
+ },
+ {
+  "id": 2,
+  "chapitre": 1,
+  "categorie": "Émissions mondiales",
+  "difficulte": "facile",
+  "question": "Quelle part des émissions humaines de CO2 le transport maritime représentait-il de 2017 à 2023 ?",
+  "reponses": [
+   "0,2 %",
+   "2,3 %",
+   "12 %",
+   "25 %"
+  ],
+  "bonne_reponse": 1,
+  "explication": "Environ 2,3 % du CO2 d’origine humaine chaque année.",
+  "source": "ICCT, émissions du transport maritime 2016-2023 (publié en 2025)"
+ },
+ {
+  "id": 3,
+  "chapitre": 1,
+  "categorie": "Émissions mondiales",
+  "difficulte": "intermediaire",
+  "question": "De 2016 à 2023, les émissions de CO2e du maritime ont…",
+  "reponses": [
+   "baissé de 30 %",
+   "baissé de 5 %",
+   "augmenté d’environ 12 %",
+   "doublé"
+  ],
+  "bonne_reponse": 2,
+  "explication": "Elles ont augmenté de 12 %, soit environ 1,4 % par an.",
+  "source": "ICCT, émissions du transport maritime 2016-2023 (publié en 2025)"
+ },
+ {
+  "id": 4,
+  "chapitre": 1,
+  "categorie": "Moteurs et énergie",
+  "difficulte": "facile",
+  "question": "Quel moteur principal équipe généralement un grand porte-conteneurs ?",
+  "reponses": [
+   "Diesel lent à deux temps",
+   "Moteur à essence",
+   "Turbine à vapeur à charbon",
+   "Moteur électrique sur batteries"
+  ],
+  "bonne_reponse": 0,
+  "explication": "Le diesel lent à deux temps, à très haut rendement, entraîne directement l’hélice.",
+  "source": "Connaissance générale de propulsion navale"
+ },
+ {
+  "id": 5,
+  "chapitre": 1,
+  "categorie": "Moteurs et énergie",
+  "difficulte": "intermediaire",
+  "question": "Si la vitesse baisse de 10 %, la puissance propulsive baisse d’environ…",
+  "reponses": [
+   "5 %",
+   "10 %",
+   "27 %",
+   "60 %"
+  ],
+  "bonne_reponse": 2,
+  "explication": "La puissance varie à peu près comme le cube de la vitesse : 0,9³ ≈ 0,73.",
+  "source": "Principe d’architecture navale (approximation)"
+ },
+ {
+  "id": 6,
+  "chapitre": 1,
+  "categorie": "Moteurs et énergie",
+  "difficulte": "expert",
+  "question": "À distance égale, avec 10 % de vitesse en moins, la consommation de propulsion baisse d’environ…",
+  "reponses": [
+   "10 %",
+   "19 %",
+   "27 %",
+   "50 %"
+  ],
+  "bonne_reponse": 1,
+  "explication": "Le trajet dure plus longtemps : l’énergie par distance varie comme le carré de la vitesse, 0,9² = 0,81. Les auxiliaires ne sont pas comptés.",
+  "source": "Principe d’architecture navale (approximation)"
+ },
+ {
+  "id": 7,
+  "chapitre": 1,
+  "categorie": "Décarbonation",
+  "difficulte": "facile",
+  "question": "Quel horizon l’OMI vise-t-elle pour la neutralité des émissions du transport maritime international ?",
+  "reponses": [
+   "2030",
+   "Vers 2050",
+   "2075",
+   "2100"
+  ],
+  "bonne_reponse": 1,
+  "explication": "L’objectif est la neutralité nette d’ici 2050 ou aux alentours. C’est un objectif, pas un résultat.",
+  "source": "OMI, Stratégie GES 2023"
+ },
+ {
+  "id": 8,
+  "chapitre": 1,
+  "categorie": "Décarbonation",
+  "difficulte": "intermediaire",
+  "question": "Quel objectif de réduction de l’intensité carbone l’OMI fixe-t-elle pour 2030, par rapport à 2008 ?",
+  "reponses": [
+   "Au moins 10 %",
+   "Au moins 20 %",
+   "Au moins 40 %",
+   "100 %"
+  ],
+  "bonne_reponse": 2,
+  "explication": "Au moins 40 % de CO2 en moins par unité de transport, en moyenne.",
+  "source": "OMI, Stratégie GES 2023"
+ },
+ {
+  "id": 9,
+  "chapitre": 1,
+  "categorie": "Décarbonation",
+  "difficulte": "expert",
+  "question": "Une baisse de l’intensité carbone garantit-elle une baisse des émissions totales ?",
+  "reponses": [
+   "Oui, toujours",
+   "Non, si le trafic augmente plus vite",
+   "Oui, au port",
+   "Non, car elle ignore le carburant"
+  ],
+  "bonne_reponse": 1,
+  "explication": "Les émissions totales = intensité × transport. Une hausse du trafic peut annuler le gain d’efficacité.",
+  "source": "Raisonnement à partir de la définition de l’intensité carbone"
+ }
+]
