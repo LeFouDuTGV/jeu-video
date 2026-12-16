@@ -32,26 +32,43 @@ h1,h2,h3{font-family:"Barlow Condensed",sans-serif;margin:0 0 8px;line-height:1.
 #bar{height:8px;border-radius:4px;background:#0b4f8a;margin-bottom:12px;transform-origin:left}
 @media(min-width:700px){#ui{align-items:center}#box{border-radius:24px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#pts{font:700 26px "Barlow Condensed",sans-serif;background:#ffd166;color:#082a47;border-radius:30px;padding:2px 16px;margin-bottom:6px;box-shadow:0 0 18px #ffd16688}
+.pop{animation:pop .6s}@keyframes pop{40%{transform:scale(1.35)}}
+body{transition:background 1s}.pad{filter:drop-shadow(0 5px 3px #0007)}
+.smoke{animation:smoke 3s ease-out infinite;opacity:0}@keyframes smoke{10%{opacity:.6}to{transform:translate(35px,45px) scale(3);opacity:0}}
 </style>
 </head>
 <body>
-<header><div><div id="goal"></div><div id="stats"></div></div><button id="codex">Codex</button></header>
+<header><div><div id="goal"></div><div id="stats"></div></div><div style="text-align:right"><div id="pts"></div><button id="codex">📘 Codex</button></div></header>
 <svg id="sea" viewBox="0 0 400 640" aria-label="Plan du porte-conteneurs">
 <defs><linearGradient id="hull" x1="0" x2="1"><stop stop-color="#0d2c4a"/><stop offset=".5" stop-color="#1d5a85"/><stop offset="1" stop-color="#0d2c4a"/></linearGradient></defs>
 <g class="wave" stroke="#8fd3f0" stroke-width="3" fill="none" opacity=".3" id="waves"></g>
 <path d="M200 8C285 65 320 130 320 220V590Q320 625 285 625H115Q80 625 80 590V220C80 130 115 65 200 8Z" fill="url(#hull)" stroke="#d7263d" stroke-width="7"/>
 <path d="M200 38C265 85 298 140 298 220V602H102V220C102 140 135 85 200 38Z" fill="#78909f"/>
+<path d="M110 625q-20 10-45 15M290 625q20 10 45 15M150 628v12M250 628v12" stroke="#d8f4ff" stroke-width="5" opacity=".6" fill="none"/>
+<g id="quay" display="none"><rect x="352" y="60" width="48" height="520" fill="#b9a68a"/><path d="M352 250H300M352 400H300" stroke="#ffd166" stroke-width="5" stroke-dasharray="9 5"/><text x="376" y="330">⚡</text></g>
 <g id="boxes"></g>
 <g id="spots"></g>
+<g transform="translate(270 575)"><circle r="17" fill="#d7263d" stroke="#fff" stroke-width="4"/><circle r="8" fill="#082a47"/><circle class="smoke" r="7" fill="#eee"/><circle class="smoke" r="7" fill="#eee" style="animation-delay:1.5s"/></g>
 <g id="me" style="transform:translate(200px,455px)"><ellipse cy="17" rx="15" ry="6" opacity=".3"/><path d="M-12 15Q-12-6 0-6T12 15Z" fill="#082a47" stroke="#fff" stroke-width="2"/><circle cy="-13" r="9" fill="#f1c7a5"/><path d="M-11-18Q0-31 11-18Z" fill="#fff"/><rect x="-11" y="-19" width="22" height="4" fill="#d7263d"/></g>
 </svg>
 <div id="ui"><div id="box">Chargement…</div></div>
 <script>
 const $ = id => document.getElementById(id);
 const KEY = 'lastVoyage';
-const fresh = () => ({xp:0,good:0,bad:0,time:0,started:false,done:[],seen:[],codex:[]});
+const fresh = () => ({xp:0,good:0,bad:0,time:0,ch:1,started:false,done:[],seen:[],codex:[]});
 let S = fresh(), Q = [], busy = false;
 try { S = {...S, ...JSON.parse(localStorage.getItem(KEY))}; } catch(e) {}
+S.xp = S.good*50;
+// titre, nom des 3 lieux, couleurs du ciel, message
+const CH = [
+['Le départ',['Passerelle','Cargaison','Salle des machines'],'#04182e,#0a5378','Comprendre les émissions avant de les réduire.'],
+['Alerte machine',['Labo matériaux','Atelier hélice','Salle des machines'],'#2b0b14,#8a3324','Alarme fictive : le rendement de propulsion chute. Étudions une hélice adaptative.'],
+['Sous la flottaison',['Drone sous-marin','Local peintures','Inspection coque'],'#01232b,#0f7c74','La coque s’encrasse et la consommation monte.'],
+['La stratégie CMA CGM',['Bureau environnement','Carburants','Énergie à bord'],'#10243f,#3b6ea5','Objectifs annoncés et résultats obtenus : ne les confondons pas.'],
+['Escale à Toulon',['Poste de contrôle','Raccordement à quai','Groupes électrogènes'],'#3a2352,#d9785b','Nous arrivons à Toulon. Branchons le navire.'],
+['Mission décarbonation',['Cellule de décision','Plan d’action','Machine'],'#020617,#1e2a5a','Dernière mission : choisissez les bonnes solutions.']];
+const RANKS = ['Marin débutant','Marin expérimenté','Officier','Second capitaine','Capitaine'];
 const SPOTS = [
  {id:'radar',name:'Passerelle',icon:'📡',x:200,y:135,cat:'Émissions mondiales',who:'Officier de pont',say:'Commençons par mesurer le problème : que pèse le transport maritime dans les émissions ?'},
  {id:'cargo',name:'Cargaison',icon:'📦',x:200,y:300,cat:'Décarbonation',who:'Responsable cargaison',say:'Chaque conteneur transporté compte. Voyons les objectifs fixés au secteur.'},
@@ -67,8 +84,14 @@ $('spots').innerHTML = SPOTS.map(s=>`<g class="spot" id="${s.id}" tabindex="0" r
 const allDone = () => S.done.length >= 3;
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} hud(); };
 function hud(){
-  $('goal').textContent = !S.started ? 'Touchez le Commandant' : allDone() ? 'Chapitre 1 terminé' : `Touchez un lieu qui brille (${S.done.length}/3)`;
-  $('stats').textContent = `${S.xp >= 100 ? 'Marin expérimenté' : 'Marin débutant'} : ${S.xp} XP`;
+  const c = CH[S.ch-1];
+  document.body.style.background = `linear-gradient(${c[2]})`;
+  $('quay').setAttribute('display', S.ch === 5 ? 'inline' : 'none');
+  SPOTS.slice(0,3).forEach((s,i) => { s.name = c[1][i]; $(s.id).querySelectorAll('text')[1].textContent = s.name; });
+  const p = S.xp + ' pts';
+  if ($('pts').textContent !== p) { $('pts').textContent = p; $('pts').classList.remove('pop'); void $('pts').offsetWidth; $('pts').classList.add('pop'); }
+  $('goal').textContent = !S.started ? 'Touchez le Commandant' : allDone() ? 'Retournez voir le Commandant' : `Touchez un lieu qui brille (${S.done.length}/3)`;
+  $('stats').textContent = `Chapitre ${S.ch}/6 · ${RANKS[Math.min(4,S.ch-1)]}`;
   SPOTS.forEach(s => {
     const next = !S.started || allDone() ? s.id === 'cdt' : s.id !== 'cdt' && !S.done.includes(s.id);
     $(s.id).classList.toggle('next', next);
@@ -88,13 +111,14 @@ function go(s){
 }
 function visit(s){
   if (s.id === 'cdt') {
-    if (allDone()) return show(`<h2>Mission accomplie 🎉</h2><p>${S.good} bonnes réponses, ${S.bad} erreurs, ${(S.time/(S.good+S.bad||1)).toFixed(1)} s en moyenne.</p><p>Prochaine étape : la salle des machines et les hélices en Nitinol (chapitre 2, bientôt).</p>`, [['Revenir au navire', close]]);
-    return show('<h2>🧑‍✈️ Commandant</h2><p>« Bienvenue à bord. Avant de réduire nos émissions, il faut les comprendre. Visitez la passerelle, la cargaison et la salle des machines. »</p>', [['À vos ordres', () => { S.started = true; save(); close(); }]]);
+    if (allDone() && S.ch < 6) return show(`<h2>Chapitre ${S.ch} réussi 🎉</h2><p>${S.xp} points. Nouveau chapitre : <b>${CH[S.ch][0]}</b>.</p>`, [['Continuer la traversée', () => { S.ch++; S.done = []; S.started = false; save(); close(); }]]);
+    if (allDone()) return show(`<h2>Traversée terminée ⚓</h2><p>Grade : Capitaine. ${S.xp} points, ${S.good} bonnes réponses, ${S.bad} erreurs.</p>`, [['Revenir au navire', close]]);
+    return show(`<h2>🧑‍✈️ ${CH[S.ch-1][0]}</h2><p>« ${CH[S.ch-1][3]} Visitez les trois lieux. »</p>`, [['À vos ordres', () => { S.started = true; save(); close(); }]]);
   }
   if (!S.started) return show('<p>Présentez-vous d’abord au Commandant.</p>', [['Compris', close]]);
   if (S.done.includes(s.id)) return show('<p>Ce lieu est déjà inspecté.</p>', [['Fermer', close]]);
-  const pool = Q.filter(q => q.categorie === s.cat).sort(() => Math.random()-.5).sort((a,b) => S.seen.includes(a.id) - S.seen.includes(b.id)).slice(0,3);
-  show(`<h2>${s.icon} ${s.who}</h2><p>« ${s.say} »</p>`, [[`Répondre aux ${pool.length} questions`, () => ask(pool,s,0)]]);
+  const pool = Q.filter(q => S.ch === 1 ? q.chapitre === 1 && q.categorie === s.cat : q.chapitre === S.ch && q.lieu === s.id).sort(() => Math.random()-.5).sort((a,b) => S.seen.includes(a.id) - S.seen.includes(b.id)).slice(0,3);
+  show(`<h2>${s.icon} ${s.name}</h2><p>${S.ch === 1 ? '« '+s.say+' »' : CH[S.ch-1][3]}</p>`, [['Relever le défi', () => ask(pool,s,0)]]);
 }
 function ask(list, s, i){
   if (i >= list.length) { S.done.push(s.id); save(); return show(`<h2>${s.name} : inspection réussie ✅</h2>`, [['Continuer', close]]); }
@@ -111,13 +135,13 @@ function ask(list, s, i){
   function answer(n){
     clearInterval(timer);
     const ok = n === q.bonne_reponse;
-    if (ok) { S.good++; S.xp += 20; } else { S.bad++; S.xp += 5; }
+    if (ok) { S.good++; S.xp += 50; } else { S.bad++; }
     S.time += Math.min(max,(Date.now()-start)/1000);
     S.seen.push(q.id); if (!S.codex.includes(q.id)) S.codex.push(q.id);
     save();
     buttons.forEach((b,k) => { b.disabled = true; if (k === q.bonne_reponse) b.className = 'ok'; else if (k === n) b.className = 'ko'; });
     const fb = document.createElement('div');
-    fb.innerHTML = `<h3 style="margin-top:14px">${ok ? 'Bravo, +20 XP' : n < 0 ? 'Temps écoulé, +5 XP' : 'Pas tout à fait, +5 XP'}</h3><p>${q.explication}</p><small>Source : ${q.source}</small><button class="go">Continuer</button>`;
+    fb.innerHTML = `<h3 style="margin-top:14px">${ok ? 'Bravo, +50 points' : n < 0 ? 'Temps écoulé, 0 point' : 'Pas tout à fait, 0 point'}</h3><p>${q.explication}</p><small>Source : ${q.source}</small><button class="go">Continuer</button>`;
     fb.querySelector('button').onclick = () => ask(list,s,i+1);
     $('box').append(fb); fb.scrollIntoView({behavior:'smooth',block:'nearest'});
   }
@@ -130,7 +154,7 @@ $('codex').onclick = () => {
 function menu(){
   hud();
   const board = () => S.started ? close() : show('<h2>Comment jouer</h2><p>1. Touchez un lieu qui brille : votre officier s’y rend.</p><p>2. Répondez aux questions avant la fin du temps.</p><p>3. Inspectez les trois lieux, puis revenez voir le Commandant.</p><p><small>Fiction pédagogique, non officielle.</small></p>', [['J’ai compris', close]]);
-  show('<h1>The Last Voyage</h1><p>Chapitre 1 : le départ</p>', [[S.started ? 'Continuer' : 'Embarquer', board], ...(S.xp || S.started ? [['Recommencer', () => { S = fresh(); save(); $('me').style.transform = 'translate(200px,455px)'; menu(); }, '']] : [])]);
+  show('<h1>The Last Voyage</h1><p>Mission décarbonation, en 6 chapitres</p>', [[S.started ? 'Continuer' : 'Embarquer', board], ...(S.xp || S.started ? [['Recommencer', () => { S = fresh(); save(); $('me').style.transform = 'translate(200px,455px)'; menu(); }, '']] : [])]);
 }
 fetch('questions.json').then(r => r.json()).then(d => { Q = d; menu(); })
  .catch(() => show('<p>Le fichier questions.json est introuvable. Placez-le à côté de index.html.</p>'));

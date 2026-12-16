@@ -142,5 +142,260 @@
   "bonne_reponse": 1,
   "explication": "Les émissions totales = intensité × transport. Une hausse du trafic peut annuler le gain d’efficacité.",
   "source": "Raisonnement à partir de la définition de l’intensité carbone"
+ },
+ {
+  "id": 10,
+  "chapitre": 2,
+  "lieu": "radar",
+  "difficulte": "intermediaire",
+  "question": "Qu’est-ce que l’effet mémoire de forme du Nitinol ?",
+  "reponses": [
+   "Il retrouve une forme apprise quand on le chauffe",
+   "Il fond puis se moule",
+   "Il devient magnétique",
+   "Il ne se déforme jamais"
+  ],
+  "bonne_reponse": 0,
+  "explication": "Déformé à l’état martensitique, il retrouve sa forme en repassant à l’état austénitique par chauffage. La superélasticité, elle, est un retour sans chauffage, sous l’effet du déchargement.",
+  "source": "Science des matériaux, notion générale",
+  "categorie": "Chapitre 2"
+ },
+ {
+  "id": 11,
+  "chapitre": 2,
+  "lieu": "cargo",
+  "difficulte": "expert",
+  "question": "Dans une étude sur une hélice à fibres de Nitinol, quel gain de rendement maximal a été calculé hors des conditions de conception ?",
+  "reponses": [
+   "0,1 %",
+   "Jusqu’à 6,3 %",
+   "30 %",
+   "50 %"
+  ],
+  "bonne_reponse": 1,
+  "explication": "Jusqu’à 6,3 %, par simulation et dans ces conditions précises. Ce n’est pas un gain universel.",
+  "source": "Das et Kapuria, 2019 (étude numérique, hélice composite de 4,2 m)",
+  "categorie": "Chapitre 2"
+ },
+ {
+  "id": 12,
+  "chapitre": 2,
+  "lieu": "moteur",
+  "difficulte": "intermediaire",
+  "question": "Dans cette hélice, que provoque le chauffage des fibres de Nitinol ?",
+  "reponses": [
+   "Un changement de diamètre",
+   "Un vrillage de la pale",
+   "Une hausse du régime moteur",
+   "Un nettoyage de la pale"
+  ],
+  "bonne_reponse": 1,
+  "explication": "La contrainte de rappel vrille la pale et ajuste sa géométrie aux conditions de fonctionnement.",
+  "source": "Das et Kapuria, 2019 (étude numérique, hélice composite de 4,2 m)",
+  "categorie": "Chapitre 2"
+ },
+ {
+  "id": 13,
+  "chapitre": 3,
+  "lieu": "radar",
+  "difficulte": "facile",
+  "question": "Qu’est-ce que le biofouling ?",
+  "reponses": [
+   "Une corrosion électrique",
+   "L’accumulation d’organismes sur les surfaces immergées",
+   "Un carburant",
+   "Une peinture"
+  ],
+  "bonne_reponse": 1,
+  "explication": "Bactéries, algues et animaux se fixent sur la coque et augmentent sa rugosité.",
+  "source": "OMI, projet GloFouling, résultats préliminaires 2021",
+  "categorie": "Chapitre 3"
+ },
+ {
+  "id": 14,
+  "chapitre": 3,
+  "lieu": "cargo",
+  "difficulte": "intermediaire",
+  "question": "Quelle affirmation sur un antifouling biosourcé est juste ?",
+  "reponses": [
+   "Il est forcément sans impact",
+   "Il faut évaluer efficacité, durabilité et toxicité",
+   "Il dure toujours plus longtemps",
+   "Il supprime tout entretien"
+  ],
+  "bonne_reponse": 1,
+  "explication": "Une origine biologique ne garantit ni l’innocuité ni la durée. Il faut un bilan global.",
+  "source": "Raisonnement d’ingénierie, notion générale",
+  "categorie": "Chapitre 3"
+ },
+ {
+  "id": 15,
+  "chapitre": 3,
+  "lieu": "moteur",
+  "difficulte": "expert",
+  "question": "Un film de 0,5 mm couvrant jusqu’à la moitié de la coque peut augmenter les émissions de…",
+  "reponses": [
+   "0,5 %",
+   "2 %",
+   "20 à 25 %",
+   "90 %"
+  ],
+  "bonne_reponse": 2,
+  "explication": "20 à 25 %, selon le navire, la vitesse et les conditions.",
+  "source": "OMI, projet GloFouling, résultats préliminaires 2021",
+  "categorie": "Chapitre 3"
+ },
+ {
+  "id": 16,
+  "chapitre": 4,
+  "lieu": "radar",
+  "difficulte": "expert",
+  "question": "Qu’a déclaré le PDG de CMA CGM en novembre 2026 sur la neutralité carbone 2050 ?",
+  "reponses": [
+   "Elle est atteinte",
+   "Elle est hors d’atteinte dans les conditions actuelles",
+   "Elle est avancée à 2035",
+   "Elle ne concerne que les camions"
+  ],
+  "bonne_reponse": 1,
+  "explication": "Il l’a jugée inatteignable dans les conditions actuelles ; l’objectif n’avait pas été formellement retiré.",
+  "source": "AFP, reprise par PortNews, novembre 2026",
+  "categorie": "Chapitre 4"
+ },
+ {
+  "id": 17,
+  "chapitre": 4,
+  "lieu": "cargo",
+  "difficulte": "intermediaire",
+  "question": "Sur son cycle de vie, de combien le biométhane peut-il réduire les gaz à effet de serre face aux carburants marins classiques ?",
+  "reponses": [
+   "Au moins 5 %",
+   "Au moins 67 %",
+   "100 % toujours",
+   "Aucune réduction"
+  ],
+  "bonne_reponse": 1,
+  "explication": "Au moins 67 % selon CMA CGM. Il peut alimenter les navires au GNL.",
+  "source": "Groupe CMA CGM, communiqué biométhane, 2026",
+  "categorie": "Chapitre 4"
+ },
+ {
+  "id": 18,
+  "chapitre": 4,
+  "lieu": "moteur",
+  "difficulte": "facile",
+  "question": "Qu’est-ce qu’un navire dual-fuel ?",
+  "reponses": [
+   "Un navire à deux hélices",
+   "Un moteur pouvant utiliser deux types de carburant",
+   "Un navire à deux équipages",
+   "Un navire sans moteur"
+  ],
+  "bonne_reponse": 1,
+  "explication": "La réduction réelle des émissions dépend du carburant effectivement utilisé.",
+  "source": "Groupe CMA CGM, communiqué biométhane, 2026",
+  "categorie": "Chapitre 4"
+ },
+ {
+  "id": 19,
+  "chapitre": 5,
+  "lieu": "radar",
+  "difficulte": "facile",
+  "question": "Quels quais de Toulon le projet d’électrification concerne-t-il ?",
+  "reponses": [
+   "Fournel, Minerve et Corse",
+   "Nord, Sud et Est",
+   "Joliette et Arenc",
+   "Un seul quai militaire"
+  ],
+  "bonne_reponse": 0,
+  "explication": "Les quais Fournel, Minerve et de la Corse.",
+  "source": "PortSEurope, 2022 (projet annoncé)",
+  "categorie": "Chapitre 5"
+ },
+ {
+  "id": 20,
+  "chapitre": 5,
+  "lieu": "cargo",
+  "difficulte": "intermediaire",
+  "question": "Une fois le navire raccordé au réseau, que deviennent les groupes électrogènes concernés ?",
+  "reponses": [
+   "Ils tournent plus vite",
+   "Ils sont arrêtés",
+   "Ils propulsent le navire",
+   "Ils restent à pleine charge"
+  ],
+  "bonne_reponse": 1,
+  "explication": "Leur arrêt réduit à quai les fumées, le bruit et les vibrations.",
+  "source": "Raisonnement d’ingénierie, notion générale",
+  "categorie": "Chapitre 5"
+ },
+ {
+  "id": 21,
+  "chapitre": 5,
+  "lieu": "moteur",
+  "difficulte": "expert",
+  "question": "De quoi dépend surtout le bilan carbone de l’alimentation à quai ?",
+  "reponses": [
+   "De la couleur du navire",
+   "De l’origine de l’électricité",
+   "De la longueur du câble",
+   "De l’heure du repas"
+  ],
+  "bonne_reponse": 1,
+  "explication": "Une électricité très carbonée déplace les émissions au lieu de les supprimer.",
+  "source": "Raisonnement d’ingénierie, notion générale",
+  "categorie": "Chapitre 5"
+ },
+ {
+  "id": 22,
+  "chapitre": 6,
+  "lieu": "radar",
+  "difficulte": "expert",
+  "question": "Coque encrassée et navire en avance sur son horaire : quelle action combinée est la plus pertinente ?",
+  "reponses": [
+   "Accélérer",
+   "Nettoyer la coque et réduire la vitesse",
+   "Ajouter du lest",
+   "Attendre"
+  ],
+  "bonne_reponse": 1,
+  "explication": "Moins de résistance et moins de vitesse : les deux baissent la puissance demandée.",
+  "source": "Raisonnement d’ingénierie, notion générale",
+  "categorie": "Chapitre 6"
+ },
+ {
+  "id": 23,
+  "chapitre": 6,
+  "lieu": "cargo",
+  "difficulte": "expert",
+  "question": "Comment juger un nouveau carburant ?",
+  "reponses": [
+   "Par sa couleur",
+   "Sur tout son cycle de vie et sa disponibilité",
+   "Par les seules fumées",
+   "Par son seul prix"
+  ],
+  "bonne_reponse": 1,
+  "explication": "Il faut compter la production, les fuites, la combustion et les volumes disponibles.",
+  "source": "Raisonnement d’ingénierie, notion générale",
+  "categorie": "Chapitre 6"
+ },
+ {
+  "id": 24,
+  "chapitre": 6,
+  "lieu": "moteur",
+  "difficulte": "expert",
+  "question": "Une hélice adaptative est annoncée avec un gain en simulation. Que faire avant de généraliser ?",
+  "reponses": [
+   "L’installer sur toute la flotte",
+   "Valider par des essais en conditions réelles",
+   "Ignorer l’étude",
+   "Doubler le gain annoncé"
+  ],
+  "bonne_reponse": 1,
+  "explication": "Il faut vérifier rendement, tenue mécanique, énergie d’activation et durabilité.",
+  "source": "Raisonnement d’ingénierie, notion générale",
+  "categorie": "Chapitre 6"
  }
 ]
