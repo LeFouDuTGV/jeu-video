@@ -1,0 +1,15 @@
+INSTALLATION — THE LAST VOYAGE
+
+1. Téléchargez et décompressez le pack.
+2. Ouvrez votre dépôt GitHub : https://github.com/LeFouDuTGV/jeu-video
+3. Conservez une copie de sauvegarde de la version actuelle.
+4. Remplacez le fichier index.html par celui fourni dans ce pack.
+5. Ajoutez theme.css à la racine du dépôt, au même niveau que style.css et game.js.
+6. Ne supprimez et ne remplacez PAS style.css, game.js, questions.json ou validation.json.
+7. Validez les changements sur la branche main.
+8. Attendez le déploiement GitHub Pages, puis rechargez le jeu avec Ctrl+F5 (ou Cmd+Shift+R).
+
+Le fichier index.html charge d'abord le style.css existant, puis theme.css.
+Cette deuxième feuille de style applique la nouvelle identité visuelle par-dessus l'ancienne sans toucher aux fonctions du jeu.
+
+Si le rendu ne change pas immédiatement, videz le cache du navigateur ou attendez quelques instants la mise à jour GitHub Pages.

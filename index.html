@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#071827">
+  <meta name="theme-color" content="#061522">
   <meta name="description" content="The Last Voyage — une aventure pédagogique sur la décarbonation du transport maritime.">
   <title>THE LAST VOYAGE — Mission décarbonation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="theme.css">
 </head>
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
@@ -21,7 +22,6 @@
     <div class="top-status"><span class="live-dot"></span><span>SIMULATION ACTIVE</span><i></i><span id="save-status">PROGRESSION LOCALE</span></div>
     <button class="icon-button" id="sound-toggle" aria-label="Activer ou couper les effets sonores" title="Son">♫</button>
   </header>
-
   <main class="shell">
     <aside class="sidebar">
       <div class="profile-card">
@@ -42,13 +42,11 @@
         <p class="disclaimer">Fiction pédagogique indépendante. Ce jeu n’est pas un outil opérationnel ni une publication officielle de CMA CGM.</p>
       </div>
     </aside>
-
     <section class="game-column">
       <div class="mission-heading">
         <div><div class="eyebrow" id="chapter-kicker">CHAPITRE 01 · DÉPART</div><h1 id="chapter-title">Le départ</h1><p id="chapter-description">Avant de réduire nos émissions, il faut comprendre d’où elles viennent.</p></div>
         <div class="mission-progress"><div class="progress-label"><span>OBJECTIF DU CHAPITRE</span><b id="chapter-progress-label">0 / 4</b></div><div class="progress-track"><span id="chapter-progress"></span></div></div>
       </div>
-
       <div class="scene-card">
         <div class="scene-topline"><span><i class="tiny-pulse"></i> MER MÉDITERRANÉE · 04:32 UTC</span><span id="weather-label">MER CALME · VENT 8 NŒUDS</span></div>
         <div class="ship-scene" id="ship-scene">
@@ -85,7 +83,6 @@
         </div>
         <div class="scene-footer"><div class="legend"><span><i class="legend-dot available"></i> Mission disponible</span><span><i class="legend-dot complete"></i> Mission terminée</span><span><i class="legend-dot locked"></i> Verrouillé</span></div><div class="control-hint">CLIQUEZ SUR UN LIEU POUR INTERAGIR</div></div>
       </div>
-
       <div class="bottom-grid">
         <article class="brief-card">
           <div class="card-eyebrow">ORDRE DE MISSION</div>
@@ -100,7 +97,6 @@
       </div>
     </section>
   </main>
-
   <div class="modal-backdrop" id="modal" hidden>
     <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <div class="modal-top"><span class="modal-tag" id="modal-tag">BRIEFING DE MISSION</span><button class="close-button" id="modal-close" aria-label="Fermer">×</button></div>

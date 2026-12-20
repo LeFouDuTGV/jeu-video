@@ -1,0 +1,263 @@
+/* THE LAST VOYAGE — refonte hybride réaliste / futuriste
+   Couche visuelle complémentaire : game.js et style.css restent intacts. */
+:root {
+  --bg: #061522;
+  --panel: rgba(8, 27, 43, .88);
+  --panel2: rgba(13, 39, 57, .92);
+  --line: rgba(142, 207, 220, .16);
+  --text: #edf8fa;
+  --muted: #91aab8;
+  --cyan: #74e6e1;
+  --gold: #f0c77b;
+  --green: #83e0ba;
+  --font: 'DM Sans', sans-serif;
+  --display: 'Space Grotesk', sans-serif;
+}
+html { background: #04111d; scroll-behavior: smooth; }
+body {
+  background:
+    radial-gradient(ellipse at 76% 10%, rgba(19, 110, 125, .22), transparent 34rem),
+    radial-gradient(ellipse at 12% 72%, rgba(20, 72, 98, .22), transparent 38rem),
+    linear-gradient(135deg, #061522 0%, #081d2d 48%, #04111d 100%);
+  letter-spacing: .01em;
+}
+body::before {
+  content: "";
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  opacity: .14;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+}
+.ambient { opacity: .2; filter: blur(115px); }
+.ambient-one { background: #0c9fa7; }
+.ambient-two { background: #b9854d; opacity: .09; }
+.topbar {
+  height: 82px; padding-inline: max(4vw, 22px);
+  background: rgba(3, 15, 26, .78);
+  border-bottom: 1px solid rgba(126, 222, 222, .18);
+  box-shadow: 0 12px 38px rgba(0,0,0,.18);
+}
+.brand-mark {
+  width: 43px; height: 43px; border-radius: 13px;
+  background: linear-gradient(145deg, rgba(91,220,218,.15), rgba(91,220,218,.025));
+  box-shadow: inset 0 0 18px rgba(116,230,225,.08), 0 0 24px rgba(65,205,202,.08);
+}
+.brand-copy b { letter-spacing: 2px; }
+.brand-copy small { color: #8caebb; }
+.top-status { font-size: 9px; letter-spacing: 1.5px; }
+.shell {
+  width: min(1540px, 94vw); margin-top: 34px;
+  grid-template-columns: 284px minmax(0, 1fr); gap: 30px;
+}
+.profile-card, .brief-card, .log-card {
+  background: linear-gradient(145deg, rgba(16, 45, 64, .92), rgba(6, 24, 39, .94));
+  border: 1px solid rgba(137, 210, 221, .17);
+  border-radius: 19px;
+  box-shadow: 0 20px 55px rgba(0, 7, 16, .32), inset 0 1px rgba(255,255,255,.035);
+  backdrop-filter: blur(16px);
+}
+.profile-card { padding: 21px; position: relative; overflow: hidden; }
+.profile-card::after {
+  content: ""; position: absolute; width: 160px; height: 160px; right: -85px; top: -90px;
+  border: 1px solid rgba(116,230,225,.18); border-radius: 50%;
+  box-shadow: 0 0 0 16px rgba(116,230,225,.025), 0 0 0 34px rgba(116,230,225,.018);
+}
+.profile-name { font-size: 18px; letter-spacing: -.5px; }
+.profile-sub { color: #9ab4c1; }
+.rank-chip { border-radius: 20px; padding: 6px 11px; background: rgba(240,199,123,.08); }
+.xp-track, .progress-track { height: 6px; background: rgba(255,255,255,.075); }
+.xp-track span, .progress-track span {
+  background: linear-gradient(90deg, #3aaeb1, #79e7de 70%, #f0c77b);
+  box-shadow: 0 0 14px rgba(116,230,225,.3);
+}
+.profile-stats b { font-size: 20px; }
+.section-heading { color: #a7c0ca; }
+.chapter-list { gap: 7px; }
+.chapter-item {
+  padding: 11px 12px; border-radius: 12px;
+  border: 1px solid transparent;
+}
+.chapter-item:hover:not(:disabled) { background: rgba(115,220,220,.065); }
+.chapter-item.active {
+  background: linear-gradient(100deg, rgba(38,128,140,.27), rgba(21,62,81,.48));
+  border-color: rgba(116,230,225,.3);
+  box-shadow: inset 3px 0 #72dedb, 0 8px 22px rgba(0,0,0,.12);
+}
+.chapter-num { border-radius: 9px; }
+.side-link {
+  padding: 14px 7px; color: #c0d3da;
+  border-top-color: rgba(142,207,220,.13);
+  transition: color .2s, padding-left .2s;
+}
+.side-link:hover { color: var(--cyan); padding-left: 11px; }
+.disclaimer { color: #7893a0; line-height: 1.65; }
+.mission-heading { margin-bottom: 23px; }
+.mission-heading .eyebrow { letter-spacing: 2px; }
+h1 {
+  font-size: clamp(30px, 3.2vw, 43px);
+  letter-spacing: -1.8px;
+  text-shadow: 0 5px 30px rgba(0,0,0,.2);
+}
+.mission-heading p { color: #a7bdc8; font-size: 13px; }
+.mission-progress { width: 220px; }
+.scene-card {
+  border: 1px solid rgba(123,218,222,.25);
+  border-radius: 22px;
+  background: #092438;
+  box-shadow: 0 28px 75px rgba(0,5,14,.45), 0 0 36px rgba(34,160,169,.07);
+}
+.scene-topline {
+  height: 44px; padding-inline: 21px;
+  background: linear-gradient(90deg, rgba(5,24,38,.98), rgba(10,43,58,.92));
+  color: #a4c4ce; letter-spacing: 1.5px;
+}
+.ship-scene {
+  height: clamp(390px, 44vw, 560px); max-height: 560px;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(47,147,153,.32), transparent 37%),
+    radial-gradient(ellipse at 50% 110%, rgba(36,105,126,.38), transparent 54%),
+    linear-gradient(180deg, #0b3548 0%, #0a2b40 48%, #071d30 100%);
+}
+.ship-scene::before, .ship-scene::after {
+  content: ""; position: absolute; inset: -20%; pointer-events: none; z-index: -1;
+}
+.ship-scene::before {
+  opacity: .4;
+  background: repeating-radial-gradient(ellipse at 50% 50%, transparent 0 34px, rgba(147,226,225,.09) 35px 36px, transparent 37px 70px);
+  animation: oceanDrift 28s linear infinite;
+}
+.ship-scene::after {
+  inset: auto -10% 12%; height: 42%;
+  background: radial-gradient(ellipse, rgba(106,224,220,.16), transparent 68%);
+  filter: blur(25px);
+}
+.scene-grid {
+  opacity: .34; background-size: 52px 52px;
+  background-image: linear-gradient(rgba(161,226,225,.075) 1px, transparent 1px), linear-gradient(90deg, rgba(161,226,225,.075) 1px, transparent 1px);
+}
+.sea-glow {
+  background:
+    linear-gradient(115deg, transparent 18%, rgba(105,220,214,.045) 48%, transparent 72%),
+    radial-gradient(ellipse at 50% 50%, transparent 25%, rgba(1,12,23,.55) 100%);
+  animation: seaLight 9s ease-in-out infinite alternate;
+}
+.ship-art {
+  width: min(80%, 770px); height: 99%;
+  filter: drop-shadow(0 28px 28px rgba(0,7,17,.62)) drop-shadow(0 0 18px rgba(91,213,216,.12));
+  animation: shipFloat 7s ease-in-out infinite;
+}
+.ship-art .wake-lines { stroke: #9af4ed; opacity: .34; }
+.ship-art #hullGrad stop:first-child { stop-color: #102b40; }
+.ship-art #deckGrad stop:first-child { stop-color: #52788a; }
+.bridge-art { filter: drop-shadow(0 0 12px rgba(118,232,224,.22)); }
+.hotspot {
+  width: 128px; min-height: 68px; border-radius: 15px;
+  border: 1px solid rgba(126,235,226,.5);
+  background: linear-gradient(145deg, rgba(6,32,49,.92), rgba(9,53,68,.82));
+  box-shadow: 0 12px 28px rgba(0,7,17,.36), inset 0 1px rgba(255,255,255,.07), 0 0 20px rgba(80,214,208,.08);
+  backdrop-filter: blur(13px);
+}
+.hotspot:hover:not(:disabled) {
+  border-color: #a0fff2; background: linear-gradient(145deg, rgba(11,63,76,.96), rgba(10,45,65,.92));
+  box-shadow: 0 14px 32px rgba(0,7,17,.4), 0 0 26px rgba(94,235,222,.24);
+}
+.hotspot .hot-icon { color: #9af4eb; text-shadow: 0 0 15px rgba(116,230,225,.55); }
+.hotspot b { font-size: 9px; letter-spacing: .6px; }
+.hotspot small { color: #a1bdc8; }
+.hotspot.done { border-color: rgba(131,224,186,.6); background: rgba(8,55,49,.88); }
+.hotspot.done .hot-icon { color: var(--green); }
+.player-marker {
+  background: linear-gradient(145deg, #ffe2a2, #d6a64f);
+  box-shadow: 0 0 0 8px rgba(240,199,123,.12), 0 0 28px rgba(240,199,123,.8);
+}
+.scene-caption {
+  bottom: 17px; padding: 11px 18px; border-radius: 14px;
+  background: rgba(3,19,31,.78); border-color: rgba(144,225,222,.2);
+  box-shadow: 0 10px 28px rgba(0,0,0,.2);
+  font-size: 10px;
+}
+.scene-footer {
+  min-height: 48px; padding-inline: 21px;
+  background: linear-gradient(90deg, #061a2a, #09283a);
+}
+.legend { color: #9ab4c0; }
+.control-hint { color: #83a4b1; letter-spacing: 1.35px; }
+.bottom-grid { gap: 17px; margin-top: 17px; }
+.brief-card, .log-card { padding: 20px 21px; min-height: 174px; }
+.card-eyebrow { color: #9ab7c2; letter-spacing: 1.5px; }
+.brief-icon {
+  width: 44px; height: 44px; border-radius: 14px;
+  background: linear-gradient(145deg, rgba(116,230,225,.16), rgba(116,230,225,.04));
+  box-shadow: inset 0 0 16px rgba(116,230,225,.08);
+}
+.brief-main h2 { font-size: 15px; }
+.brief-main p, .log-entry p { color: #aec2cb; font-size: 11px; line-height: 1.65; }
+.brief-footer { margin-top: 20px; }
+.text-button { font-size: 9px; letter-spacing: 1.25px; }
+.avatar { border-radius: 10px; }
+.modal-backdrop { background: rgba(1,10,19,.82); backdrop-filter: blur(14px); }
+.modal-panel {
+  border: 1px solid rgba(129,225,224,.26); border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 100% 0, rgba(38,132,142,.17), transparent 45%),
+    linear-gradient(145deg, #102f43, #071b2b 75%);
+  box-shadow: 0 35px 110px rgba(0,0,0,.65), inset 0 1px rgba(255,255,255,.05);
+  padding: 28px;
+}
+.modal-tag { letter-spacing: 1.8px; }
+.modal-panel h2 { font-size: 26px; }
+.modal-panel p { color: #b3c8d0; line-height: 1.75; }
+.pill { background: rgba(255,255,255,.055); }
+.answer-option {
+  padding: 14px; border-radius: 13px; background: rgba(255,255,255,.035);
+  border-color: rgba(151,205,215,.19);
+}
+.answer-option:hover:not(:disabled) { transform: translateX(3px); }
+.answer-letter { border-radius: 8px; }
+.primary-button {
+  border: 1px solid rgba(132,244,232,.48);
+  background: linear-gradient(105deg, #137c86, #155b73 60%, #1b6c7d);
+  border-radius: 12px; padding: 14px 17px;
+  box-shadow: 0 9px 28px rgba(13,139,145,.2), inset 0 1px rgba(255,255,255,.13);
+  letter-spacing: 1.15px;
+}
+.primary-button:hover { transform: translateY(-1px); filter: brightness(1.13); }
+.explanation-box { border-radius: 14px; background: rgba(90,214,205,.075); }
+.codex-item { border-radius: 13px; background: rgba(255,255,255,.035); }
+.toast {
+  border-radius: 13px; padding: 13px 19px;
+  box-shadow: 0 12px 38px rgba(0,0,0,.35);
+}
+button:focus-visible, a:focus-visible {
+  outline: 2px solid #a2fff0; outline-offset: 3px;
+}
+@keyframes oceanDrift { to { transform: rotate(360deg); } }
+@keyframes seaLight { from { opacity: .55; transform: translateX(-1.5%); } to { opacity: 1; transform: translateX(1.5%); } }
+@keyframes shipFloat { 0%,100% { margin-top: 0; } 50% { margin-top: -5px; } }
+
+@media (max-width: 1050px) {
+  .shell { grid-template-columns: 245px minmax(0,1fr); gap: 20px; }
+  .hotspot { width: 112px; }
+}
+@media (max-width: 760px) {
+  .topbar { height: 68px; }
+  .shell { width: calc(100% - 24px); margin-top: 16px; }
+  .profile-card { border-radius: 16px; }
+  .ship-scene { height: 400px; }
+  .ship-art { width: 98%; height: 94%; }
+  .hotspot { width: 94px; min-height: 58px; padding: 5px; }
+  .hotspot b { font-size: 7.5px; }
+  .hotspot small { font-size: 5.8px; letter-spacing: .6px; }
+  .scene-caption { max-width: 92%; }
+  .brief-card, .log-card { border-radius: 16px; }
+  .modal-panel { padding: 21px; }
+}
+@media (max-width: 390px) {
+  .ship-scene { height: 350px; }
+  .hotspot { width: 82px; }
+  .brand-copy b { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ship-scene::before, .sea-glow, .ship-art { animation: none !important; }
+}
